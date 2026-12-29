@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-12-29T14:01:12.146450+00:00",
+  "model_configured": "openai/gpt-oss-120b",
+  "tavily_search_enabled": false,
+  "total_companies": 3,
+  "summary": {
+    "success": 1,
+    "partial_success": 2,
+    "failed": 0,
+    "invalid_inputs_skipped": 0,
+    "total_token_usage": {
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 15328,
+      "output_tokens": 2586,
+      "total_tokens": 17914,
+      "llm_calls": 3,
+      "estimated_cost_usd": 0.006894,
+      "pricing_available": true
+    }
+  },
+  "invalid_inputs": [],
+  "results": [
+    {
+      "company_domain": "postman.com",
+      "company_name": "Postman",
+      "company_overview": "Postman is a collaboration platform for API development. Postman's features simplify each step of building an API and streamline collaboration so you can create better APIs—faster.",
+      "target_audience": [
+        "developers",
+        "companies"
+      ],
+      "contact_points": [
+        {
+          "email": "info@postman.com",
+          "source_url": "https://www.postman.com/company/contact-us"
+        },
+        {
+          "email": "info-jp@postman.com",
+          "source_url": "https://www.postman.com/company/contact-us"
+        },
+        {
+          "email": "security@postman.com",
+          "source_url": "https://www.postman.com/security"
+        }
+      ],
+      "leadership_team": [],
+      "data_confidence_score": 0.75,
+      "source_urls": [
+        "https://www.postman.com/",
+        "https://www.postman.com/company/contact-us",
+        "https://www.postman.com/security"
+      ],
+      "missing_information": [
+        "leadership_team"
+      ],
+      "status": "partial_success",
+      "error": null,
+      "pages_discovered": 41,
+      "pages_scraped": 8,
+      "processing_time_seconds": 77.38,
+      "token_usage": {
+        "model": "openai/gpt-oss-120b",
+        "input_tokens": 4739,
+        "output_tokens": 954,
+        "total_tokens": 5693,
+        "llm_calls": 1,
+        "estimated_cost_usd": 0.002241,
+        "pricing_available": true
+      }
+    },
+    {
+      "company_domain": "supabase.com",
+      "company_name": "Supabase",
+      "company_overview": "Supabase provides a Postgres‑based development platform offering database, authentication, realtime, functions, storage, and vector embeddings. It enables developers to build production‑grade applications quickly with instant APIs and managed infrastructure.",
+      "target_audience": [
+        "Developers building applications",
+        "Startups and fast‑growing companies",
+        "Enterprises requiring scalable backend services",
+        "AI agent developers"
+      ],
+      "contact_points": [
+        {
+          "email": "privacy@supabase.com",
+          "source_url": "https://supabase.com/privacy"
+        }
+      ],
+      "leadership_team": [],
+      "data_confidence_score": 0.75,
+      "source_urls": [
+        "https://supabase.com/",
+        "https://supabase.com/privacy",
+        "https://supabase.com/company",
+        "https://supabase.com/solutions/agents"
+      ],
+      "missing_information": [
+        "leadership_team"
+      ],
+      "status": "partial_success",
+      "error": null,
+      "pages_discovered": 34,
+      "pages_scraped": 8,
+      "processing_time_seconds": 63.54,
+      "token_usage": {
+        "model": "openai/gpt-oss-120b",
+        "input_tokens": 4909,
+        "output_tokens": 872,
+        "total_tokens": 5781,
+        "llm_calls": 1,
+        "estimated_cost_usd": 0.002239,
+        "pricing_available": true
+      }
+    },
+    {
+      "company_domain": "vapi.ai",
+      "company_name": "Vapi Inc.",
+      "company_overview": "Vapi offers a platform that enables developers to build, test, and deploy voice AI agents in minutes. The platform includes enterprise‑grade capabilities such as real‑time monitoring, scalability to millions of calls, and compliance with SOC 2, HIPAA, and PCI standards.",
+      "target_audience": [
+        "Developers",
+        "Enterprises"
+      ],
+      "contact_points": [
+        {
+          "email": "support@vapi.ai",
+          "source_url": "https://vapi.ai/privacy"
+        }
+      ],
+      "leadership_team": [
+        {
+          "name": "Jason Mitura",
+          "role": "VP of Software Development",
+          "linkedin_url": null
+        }
+      ],
+      "data_confidence_score": 0.92,
+      "source_urls": [
+        "https://vapi.ai/",
+        "https://vapi.ai/privacy"
+      ],
+      "missing_information": [],
+      "status": "success",
+      "error": null,
+      "pages_discovered": 7,
+      "pages_scraped": 6,
+      "processing_time_seconds": 36.28,
+      "token_usage": {
+        "model": "openai/gpt-oss-120b",
+        "input_tokens": 5680,
+        "output_tokens": 760,
+        "total_tokens": 6440,
+        "llm_calls": 1,
+        "estimated_cost_usd": 0.002414,
+        "pricing_available": true
+      }
+    }
+  ]
+}
