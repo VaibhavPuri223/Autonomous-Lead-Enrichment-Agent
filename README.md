@@ -18,6 +18,7 @@ Built as a take-home engineering project for the **AI Engineer Intern** position
 - [Groq API & Environment Configuration](#groq-api--environment-configuration)
 - [How to Run](#how-to-run)
 - [Browser UI](#browser-ui)
+- [Deploy on Render (Free Tier)](#deploy-on-render-free-tier)
 - [Output Format](#output-format)
 - [Error Handling & Anti-Hallucination Guardrails](#error-handling--anti-hallucination-guardrails)
 - [Token Usage Tracking](#token-usage-tracking)
@@ -105,6 +106,9 @@ Write output/output.json + Print CLI Summary (main.py)
 Autonomous Lead Enrichment Agent/
 ├── main.py                      # CLI entry point and pipeline orchestrator
 ├── web_app.py                   # Local browser UI server
+├── Dockerfile                   # Container image with Playwright Chromium
+├── render.yaml                  # Render free web service blueprint
+├── .dockerignore                # Excludes local secrets and development files
 ├── web/
 │   ├── index.html               # URL input and JSON result view
 │   ├── styles.css               # Responsive UI styles
@@ -229,7 +233,19 @@ python web_app.py
 4. Paste a public company website URL (for example, `https://example.com`) and choose **Enrich website**. A URL path is accepted, but enrichment starts from that site's canonical domain and crawls relevant pages.
 5. Review the formatted JSON result. Use **Copy** or **↓ JSON** to copy or download it.
 
-The UI listens only on `127.0.0.1` and is intended for local use; do not expose it directly to the public internet. The enrichment report is also written to the configured `OUTPUT_PATH` (default: `output/output.json`).
+By default, the UI listens only on `127.0.0.1`. The deployment configuration binds it to the host and port provided by the hosting platform and requires a deployment access code. The enrichment report is also written to the configured `OUTPUT_PATH` (default: `output/output.json`).
+
+## Deploy on Render (Free Tier)
+
+This repository includes a Render Blueprint and Dockerfile so the Python app and Playwright Chromium can run together.
+
+1. Push the latest project changes to the GitHub repository.
+2. Sign in at [Render](https://dashboard.render.com), choose **New → Blueprint**, and connect `VaibhavPuri223/Autonomous-Lead-Enrichment-Agent`.
+3. Review the service and keep the compute plan set to **Free**. The Blueprint asks for `GROQ_API_KEY`; enter it only in Render's environment-variable form, never in the repository.
+4. Render generates `WEB_ACCESS_TOKEN` for the deployed service. Copy that value from the service's environment settings and enter it into the UI's **Access code** field when enriching a website. Keep it private.
+5. After the first deploy finishes, open the `onrender.com` URL shown by Render and submit a public company website.
+
+Render's free web services sleep after 15 minutes without traffic and can take about a minute to wake. They have an ephemeral filesystem, so downloaded JSON is the durable copy of a result; generated server files can disappear on restart or redeploy. Free-tier usage limits can suspend service/builds. To avoid charges, leave the service on **Free**, don't attach paid resources, and don't add a payment method; check Render's current [free plan limits](https://render.com/docs/free) before deploying. Groq has separate account limits and terms, so check that your API key's usage is also within a no-charge allowance.
 
 ## Output Format
 

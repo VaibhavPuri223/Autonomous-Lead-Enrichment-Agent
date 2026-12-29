@@ -86,6 +86,11 @@ h1 > span { color: var(--green); }
 }
 
 .url-card label { display: block; margin: 0 0 11px 2px; color: #8a948e; font-size: 9px; }
+.url-card .access-label { margin-top: 12px; margin-bottom: 6px; }
+.access-label span { margin-left: 5px; color: #a4aca7; font: 10px Inter, "Segoe UI", sans-serif; letter-spacing: 0; text-transform: none; }
+.access-input { width: 100%; padding: 9px 10px; color: var(--ink); border: 1px solid #e8ece8; border-radius: 6px; outline: 0; background: #fcfdfb; font-size: 12px; }
+.access-input:focus { border-color: #9ab9a4; }
+.access-input::placeholder { color: #aab2ad; }
 .input-row { display: flex; align-items: center; gap: 12px; }
 .url-icon { color: #a3ada6; font-size: 19px; transform: rotate(0deg); }
 .input-row input { min-width: 0; flex: 1; padding: 12px 0; color: var(--ink); border: 0; outline: 0; background: transparent; font-size: 15px; }

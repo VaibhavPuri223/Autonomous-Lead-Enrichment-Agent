@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
@@ -37,13 +39,25 @@ def normalize_website_input(value: Any) -> str:
     return domains[0]
 
 
+def is_authorized_request(authorization: str, access_token: str) -> bool:
+    """Allow local use without a configured token; otherwise require its bearer value."""
+    if not access_token:
+        return True
+    return secrets.compare_digest(authorization, f"Bearer {access_token}")
+
+
 class EnrichmentHandler(BaseHTTPRequestHandler):
     """Serve the static UI and a single-site JSON enrichment endpoint."""
 
     server_version = "LeadEnrichmentUI/1.0"
 
     def do_GET(self) -> None:
-        asset = _ASSETS.get(urlparse(self.path).path)
+        path = urlparse(self.path).path
+        if path == "/health":
+            self._send_json({"status": "ok"})
+            return
+
+        asset = _ASSETS.get(path)
         if asset is None:
             self._send_json({"error": "Not found."}, status=404)
             return
@@ -79,6 +93,11 @@ class EnrichmentHandler(BaseHTTPRequestHandler):
             self._send_json({"error": str(exc) or "Request must be valid JSON."}, status=400)
             return
 
+        access_token = os.getenv("WEB_ACCESS_TOKEN", "").strip()
+        if not is_authorized_request(self.headers.get("Authorization", ""), access_token):
+            self._send_json({"error": "Enter the access code configured for this deployment."}, status=401)
+            return
+
         if not _pipeline_lock.acquire(blocking=False):
             self._send_json({"error": "An enrichment is already running. Please try again shortly."}, status=409)
             return
@@ -106,9 +125,9 @@ class EnrichmentHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    """Start the local-only browser interface."""
-    host = "127.0.0.1"
-    port = 8000
+    """Start the browser interface on the configured host and port."""
+    host = os.getenv("HOST", "127.0.0.1")
+    port = int(os.getenv("PORT", "8000"))
     server = ThreadingHTTPServer((host, port), EnrichmentHandler)
     server.daemon_threads = True
     print(f"Lead Enrichment UI ready at http://{host}:{port}", flush=True)

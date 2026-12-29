@@ -1,5 +1,6 @@
 const form = document.querySelector("#enrich-form");
 const input = document.querySelector("#website-url");
+const accessCode = document.querySelector("#access-code");
 const submitButton = document.querySelector("#submit-button");
 const formMessage = document.querySelector("#form-message");
 const resultSection = document.querySelector("#result-section");
@@ -48,9 +49,11 @@ form.addEventListener("submit", async (event) => {
   resultSection.hidden = true;
 
   try {
+    const headers = { "Content-Type": "application/json" };
+    if (accessCode.value) headers.Authorization = `Bearer ${accessCode.value}`;
     const response = await fetch("/api/enrich", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({ url: input.value.trim() }),
     });
     const payload = await response.json();
