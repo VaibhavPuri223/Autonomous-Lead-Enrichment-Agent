@@ -17,6 +17,7 @@ Built as a take-home engineering project for the **AI Engineer Intern** position
 - [Installation & Setup (Windows PowerShell)](#installation--setup-windows-powershell)
 - [Groq API & Environment Configuration](#groq-api--environment-configuration)
 - [How to Run](#how-to-run)
+- [Browser UI](#browser-ui)
 - [Output Format](#output-format)
 - [Error Handling & Anti-Hallucination Guardrails](#error-handling--anti-hallucination-guardrails)
 - [Token Usage Tracking](#token-usage-tracking)
@@ -103,6 +104,11 @@ Write output/output.json + Print CLI Summary (main.py)
 ```text
 Autonomous Lead Enrichment Agent/
 ├── main.py                      # CLI entry point and pipeline orchestrator
+├── web_app.py                   # Local browser UI server
+├── web/
+│   ├── index.html               # URL input and JSON result view
+│   ├── styles.css               # Responsive UI styles
+│   └── app.js                   # Browser UI behavior
 ├── config/
 │   ├── __init__.py
 │   └── settings.py              # Environment config, crawler rules, verified Groq pricing
@@ -125,7 +131,8 @@ Autonomous Lead Enrichment Agent/
 │   └── output.json              # Generated company intelligence report
 ├── tests/
 │   ├── test_schemas.py          # Pydantic schema, grounding guard, and mocked Groq tests
-│   └── test_validators.py       # Domain, URL, email, sentence, crawler, and cleaner tests
+│   ├── test_validators.py       # Domain, URL, email, sentence, crawler, and cleaner tests
+│   └── test_web_app.py          # Web UI URL validation tests
 ├── .env.example                 # Template environment variables (safe to commit)
 ├── .gitignore
 ├── requirements.txt
@@ -197,12 +204,32 @@ Optional CLI overrides:
 # Custom domains
 python main.py --domains postman.com supabase.com vapi.ai
 
+# Enrich a single company
+python main.py --domains https://www.example.com/about
+
 # Custom page limit and output path
 python main.py --max-pages 6 --output output/custom_output.json
 
 # Enable optional Tavily search (requires TAVILY_API_KEY in .env)
 python main.py --enable-search
 ```
+
+## Browser UI
+
+The browser UI lets you submit one company website at a time and inspect the complete JSON report. It uses the same crawler, settings, and output file as the CLI.
+
+1. Complete the [installation steps](#installation--setup-windows-powershell) and configure `GROQ_API_KEY` in `.env` for live AI extraction. Without the key, the crawler still runs but the LLM-generated fields will not be available.
+2. From the project root, start the UI:
+
+```powershell
+python web_app.py
+```
+
+3. Open `http://127.0.0.1:8000` in your browser.
+4. Paste a public company website URL (for example, `https://example.com`) and choose **Enrich website**. A URL path is accepted, but enrichment starts from that site's canonical domain and crawls relevant pages.
+5. Review the formatted JSON result. Use **Copy** or **↓ JSON** to copy or download it.
+
+The UI listens only on `127.0.0.1` and is intended for local use; do not expose it directly to the public internet. The enrichment report is also written to the configured `OUTPUT_PATH` (default: `output/output.json`).
 
 ## Output Format
 

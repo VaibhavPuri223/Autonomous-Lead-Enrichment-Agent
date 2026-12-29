@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>LeadLens — Website intelligence</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="LeadLens home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>lead<span class="brand-light">lens</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> PRIVATE WORKSPACE <span class="topbar-divider">/</span> LOCAL MODE</div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> WEBSITE INTELLIGENCE, SIMPLIFIED</div>
+          <h1>One link in.<br><span>Useful context out.</span></h1>
+          <p class="intro-copy">Turn a company website into structured, evidence-grounded intelligence. Paste a URL and we’ll take it from there.</p>
+
+          <form id="enrich-form" class="url-card">
+            <label for="website-url">COMPANY WEBSITE</label>
+            <div class="input-row">
+              <span class="url-icon" aria-hidden="true">↗</span>
+              <input id="website-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://acme.com" required>
+              <button id="submit-button" type="submit">
+                <span class="button-label">Enrich website</span>
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="form-foot">
+              <span id="form-message" role="status" aria-live="polite">We’ll scan public pages only and respect site access rules.</span>
+              <span class="shortcut-note">Usually takes a minute</span>
+            </div>
+          </form>
+
+          <div class="trust-row">
+            <span><i class="check-icon">✓</i> Grounded in website content</span>
+            <span><i class="check-icon">✓</i> Structured JSON output</span>
+            <span><i class="check-icon">✓</i> No data fabricated</span>
+          </div>
+        </section>
+
+        <section id="result-section" class="result-section" aria-label="Enrichment result" hidden>
+          <div class="result-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR ENRICHMENT</div>
+              <h2>Result <span id="result-domain"></span></h2>
+            </div>
+            <div class="result-actions">
+              <span id="result-status" class="status-pill"></span>
+              <button id="copy-button" class="icon-button" type="button" aria-label="Copy JSON" title="Copy JSON">Copy</button>
+              <button id="download-button" class="icon-button" type="button" aria-label="Download JSON" title="Download JSON">↓ JSON</button>
+            </div>
+          </div>
+          <div class="json-card">
+            <div class="json-toolbar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span>enrichment-result.json</span>
+              <span id="json-size" class="json-size"></span>
+            </div>
+            <pre id="json-output" tabindex="0"><code></code></pre>
+          </div>
+        </section>
+
+        <section class="how-section">
+          <div class="section-caption">A CLEARER PICTURE, IN THREE STEPS</div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-number">01</span>
+              <h3>Paste a website</h3>
+              <p>Start with any public company URL. No setup or spreadsheet required.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">02</span>
+              <h3>We connect the dots</h3>
+              <p>Relevant pages are read and checked for company, audience, and contact details.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">03</span>
+              <h3>Get clean JSON</h3>
+              <p>Review the structured result, then copy or download it for your workflow.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>LeadLens <span class="footer-muted">· Company research, made readable.</span></span>
+        <span class="footer-right">PUBLIC WEBSITES ONLY <span class="footer-separator">•</span> RESPECTFUL BY DESIGN</span>
+      </footer>
+    </div>
+  </body>
+</html>
