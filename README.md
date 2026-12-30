@@ -233,7 +233,7 @@ python web_app.py
 4. Paste a public company website URL (for example, `https://example.com`) and choose **Enrich website**. A URL path is accepted, but enrichment starts from that site's canonical domain and crawls relevant pages.
 5. Review the formatted JSON result. Use **Copy** or **↓ JSON** to copy or download it.
 
-By default, the UI listens only on `127.0.0.1`. The deployment configuration binds it to the host and port provided by the hosting platform and requires a deployment access code. The enrichment report is also written to the configured `OUTPUT_PATH` (default: `output/output.json`).
+By default, the UI listens only on `127.0.0.1`; when `PORT` is set by a hosting platform, it defaults to listening on `0.0.0.0` and uses that port. The deployment requires a deployment access code. The enrichment report is also written to the configured `OUTPUT_PATH` (default: `output/output.json`).
 
 ## Deploy on Render (Free Tier)
 

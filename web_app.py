@@ -52,14 +52,20 @@ class EnrichmentHandler(BaseHTTPRequestHandler):
     server_version = "LeadEnrichmentUI/1.0"
 
     def do_GET(self) -> None:
+        self._serve_get(include_body=True)
+
+    def do_HEAD(self) -> None:
+        self._serve_get(include_body=False)
+
+    def _serve_get(self, include_body: bool) -> None:
         path = urlparse(self.path).path
         if path == "/health":
-            self._send_json({"status": "ok"})
+            self._send_json({"status": "ok"}, include_body=include_body)
             return
 
         asset = _ASSETS.get(path)
         if asset is None:
-            self._send_json({"error": "Not found."}, status=404)
+            self._send_json({"error": "Not found."}, status=404, include_body=include_body)
             return
 
         filename, content_type = asset
@@ -69,7 +75,8 @@ class EnrichmentHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(content)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
-        self.wfile.write(content)
+        if include_body:
+            self.wfile.write(content)
 
     def do_POST(self) -> None:
         if urlparse(self.path).path != "/api/enrich":
@@ -114,19 +121,25 @@ class EnrichmentHandler(BaseHTTPRequestHandler):
         finally:
             _pipeline_lock.release()
 
-    def _send_json(self, payload: dict[str, Any], status: int = 200) -> None:
+    def _send_json(
+        self,
+        payload: dict[str, Any],
+        status: int = 200,
+        include_body: bool = True,
+    ) -> None:
         encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(encoded)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
-        self.wfile.write(encoded)
+        if include_body:
+            self.wfile.write(encoded)
 
 
 def main() -> None:
     """Start the browser interface on the configured host and port."""
-    host = os.getenv("HOST", "127.0.0.1")
+    host = os.getenv("HOST") or ("0.0.0.0" if os.getenv("PORT") else "127.0.0.1")
     port = int(os.getenv("PORT", "8000"))
     server = ThreadingHTTPServer((host, port), EnrichmentHandler)
     server.daemon_threads = True
